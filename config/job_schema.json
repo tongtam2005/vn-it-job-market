@@ -1,0 +1,50 @@
+{
+  "job_id": "",
+  "source_job_id": "",
+
+  "title": "",
+  "company": "",
+
+  "location_raw": "",
+  "location": "",
+
+  "salary_text": "",
+  "salary_min": null,
+  "salary_max": null,
+  "currency": "",
+  "salary_unit": "",
+
+  "skills_raw": [],
+  "skills": [],
+
+  "experience_raw": "",
+  "experience_months": null,
+  "experience": "",
+
+  "level_raw": "",
+  "level": "",
+
+  "industry": "",
+  "employment_type": "",
+  "benefits_raw": "",
+
+  "description": "",
+
+  "posted_date": null,
+  "expired_date": null,
+
+  "source": "",
+  "url": "",
+
+  "first_seen": null,
+  "last_seen": null,
+  "crawl_time": null,
+
+  "status": "ACTIVE",
+
+  "content_hash": "",
+
+  "raw_data": {},
+
+  "schema_version": "1.1"
+}

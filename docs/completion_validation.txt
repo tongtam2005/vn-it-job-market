@@ -1,0 +1,49 @@
+Validation date: 2026-11-02 (Asia/Ho_Chi_Minh)
+Historical run before unused-code cleanup. Current validation: 145 unit tests,
+7 UI suites and clock test PASS; see UNUSED_CODE_CLEANUP.md.
+Workspace: E:\vn-it-job-market
+Runtime: existing .venv Python 3.14, Windows
+
+Unit tests:
+  python -B -X utf8 -m unittest discover -s tests -p test_*.py
+  PASS: 165 tests, 61.673 seconds
+  After final recovered-status cleanup: targeted test_completion.py rerun passed,
+  19 tests in 0.952 seconds. Recovery clears stale failed-stage/error metadata.
+
+UI smoke tests (Streamlit AppTest, fake AWS clients):
+  PASS ui_registration_smoke.py
+  PASS ui_moderation_smoke.py
+  PASS ui_vietnamese_smoke.py
+  PASS ui_performance_safety.py
+  PASS ui_account_improvements.py
+  PASS ui_analytics_smoke.py
+  PASS ui_recruitment_smoke.py
+
+Static checks:
+  Python AST parsing: 114 Python files passed.
+  New recovery shell/systemd files: LF line endings verified.
+
+New acceptance coverage:
+  Discovery beyond 33 pages; repeated-page refusal; missing source structure.
+  URL canonicalization and foreign-host rejection.
+  Bounded HTTP retries excluding 403/429.
+  URL checkpoint TTL and isolation between discoveries.
+  Explicit source-deadline expiry without inferred timezone.
+  Staging leaves canonical local files unchanged during processing.
+  Full fixture pipeline sync/clean/Parquet/commit and same-day skip.
+  Commit replay, corruption rejection and conflicting S3 publication refusal.
+  Backup checksum verification, restore rehearsal, no overwrite of destination.
+  Employer verification, ownership checks and pending listing visibility.
+  Applicant consent, duplicate submission protection and personal-data isolation.
+  Employer status updates; candidate cannot impersonate employer.
+  Changed company identity requires renewed company and listing review.
+  Disabled accounts cannot use service; disabled employers' jobs hidden.
+  Recovery command allowlist, one pending request, expired/revoked ADMIN denial.
+  Retry delay/day cap and refusal to retry permanent errors.
+
+Scope and limitations:
+  All tests use synthetic data / fake clients / temporary directories.
+  Did not crawl ITviec, send email, modify IAM, change S3/DynamoDB or deploy EC2.
+  Linux systemd execution, live source coverage and AWS permissions are not validated here.
+  Data-protection --apply and recovery installer have NOT been executed.
+  Existing warnings about Streamlit use_container_width remain in legacy pages.

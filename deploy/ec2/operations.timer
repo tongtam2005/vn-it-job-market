@@ -1,0 +1,10 @@
+[Unit]
+Description=Process VNJob recovery requests
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+Unit=vnjob-operations.service
+
+[Install]
+WantedBy=timers.target

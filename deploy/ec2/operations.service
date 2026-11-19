@@ -1,0 +1,17 @@
+[Unit]
+Description=VNJob allowlisted recovery worker
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/vn-it-job-market
+EnvironmentFile=/etc/vn-it-job-market.env
+ExecStart=/opt/vn-it-job-market/.venv/bin/python deploy/ec2/operations_worker.py
+TimeoutStartSec=120
+UMask=0007
+Group=vnjob
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/vn-it-job-market/data

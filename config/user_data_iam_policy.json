@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListOnlyUserPrefix",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an",
+      "Condition": {"StringLike": {"s3:prefix": ["users/", "users/*"]}}
+    },
+    {
+      "Sid": "ReadWriteUserData",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/users/*"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Vietnam IT Job Market dashboard
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+User=vnjob
+Group=vnjob
+WorkingDirectory=/opt/vn-it-job-market
+EnvironmentFile=/etc/vn-it-job-market.env
+ExecStart=/opt/vn-it-job-market/.venv/bin/python -m streamlit run dashboard/app.py --server.address=127.0.0.1 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/vn-it-job-market/data
+MemoryAccounting=true
+
+[Install]
+WantedBy=multi-user.target

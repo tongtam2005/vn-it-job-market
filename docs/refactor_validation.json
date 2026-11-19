@@ -1,0 +1,275 @@
+{
+  "baseline": {
+    "total_files_before": 14372,
+    "total_folders_before": 2769,
+    "total_bytes_before": 521024351,
+    "venv_files": 13824
+  },
+  "rename": {
+    "old": "dashboard/pages/1_System_Status.py",
+    "new": "dashboard/pages/system_status.py",
+    "url_path_retained": "System_Status"
+  },
+  "archives": [
+    {
+      "old": "docs/ec2_deployment_source.zip",
+      "new": "docs/archive/source_snapshots/ec2_deployment_source.zip",
+      "sha256": "c78e472e07fbb51489ff70150c5e4ef7c87e3e60544023dce7578016f7326b0f"
+    },
+    {
+      "old": "docs/soft_delete_phase1_source.zip",
+      "new": "docs/archive/source_snapshots/soft_delete_phase1_source.zip",
+      "sha256": "35dc4d34d2695abdfc27176a656276be7eccfa6624ea9a9d8971dee0e4582bd3"
+    },
+    {
+      "old": "docs/soft_delete_phase2_source.zip",
+      "new": "docs/archive/source_snapshots/soft_delete_phase2_source.zip",
+      "sha256": "8a9873523bc056881ff34b2dec03b9c967ac372a49f680c83d82a0fdef4a5588"
+    },
+    {
+      "old": "docs/soft_delete_phase3_source.zip",
+      "new": "docs/archive/source_snapshots/soft_delete_phase3_source.zip",
+      "sha256": "5cdc5fa829c70e44fec3752e60b7d7933aa5dd37e367db3c4f1284e950b62fc0"
+    },
+    {
+      "old": "docs/SOFT_DELETE_FULL_CODE.md",
+      "new": "docs/archive/source_snapshots/SOFT_DELETE_FULL_CODE.md",
+      "sha256": "c8ef6d806cd62c525183635788d552643c950d90e9b854e19517a3a229db93ea"
+    },
+    {
+      "old": "docs/SOFT_DELETE_PHASE2_FULL_CODE.md",
+      "new": "docs/archive/source_snapshots/SOFT_DELETE_PHASE2_FULL_CODE.md",
+      "sha256": "d34b5b6a35eb09529da44c4bc3caf22b55f955c358cb0ae12835b21fbfabe05b"
+    },
+    {
+      "old": "docs/SOFT_DELETE_PHASE3_FULL_CODE.md",
+      "new": "docs/archive/source_snapshots/SOFT_DELETE_PHASE3_FULL_CODE.md",
+      "sha256": "a41d8c781c11be6856ab52ef4490aad1f13b28e7bbb38f72ea59d95f2b1e6880"
+    }
+  ],
+  "removed_logs": [
+    {
+      "path": "data/control/performance_after.log",
+      "bytes": 10905,
+      "sha256": "4a37f36d8fe1f2e9df1d79ec9f280db6b38f74a7ee9f12773f3caa0e39f37d8d",
+      "test_markers": [],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/performance_before.log",
+      "bytes": 12399,
+      "sha256": "e33240c39f3b1b03fa70dbfa6edbb35af0be9a1d9e6e4840b1944ebe2a85c91e",
+      "test_markers": [],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_moderation_local.log",
+      "bytes": 8391,
+      "sha256": "48d8adda22e563f00852b85127f3215c44d70ffa0d7254a843e0a30567334fa4",
+      "test_markers": [
+        "MODERATION_UI_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_moderation_smoke_final.log",
+      "bytes": 8391,
+      "sha256": "08b4e20be58652836f9bb9e71550429459e96b01a538cc1925e33b02b1c6d12c",
+      "test_markers": [
+        "MODERATION_UI_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_moderation_smoke_optimized_final.log",
+      "bytes": 3660,
+      "sha256": "8f6b72a5fc2d07bf44e99ee0ddec00361961a45edd25c46b101a0572f590171b",
+      "test_markers": [
+        "MODERATION_UI_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_moderation_smoke_performance.log",
+      "bytes": 3660,
+      "sha256": "b88ace0c157224bceb2dcdcbb25ad7f7b889e22446ba3a6e886d0922046a3481",
+      "test_markers": [
+        "MODERATION_UI_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_performance_safety_final.log",
+      "bytes": 997,
+      "sha256": "730285c647027f2ac4bedb32255a9119b7a5cb2e45f853d67fe62bae1b125b32",
+      "test_markers": [
+        "ATHENA_TIMEOUT_AND_TERMINAL_FAILURE_OK",
+        "PAGE_IMPORTS_DO_NOT_QUERY_AWS_OK",
+        "REVISION_CACHE_INVALIDATION_AND_FAIL_CLOSED_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_performance_safety_optimized_final.log",
+      "bytes": 713,
+      "sha256": "b2e53f4987b97f74e8d9975a7eb759ed50d67291f468a7368272eedd58e90be6",
+      "test_markers": [
+        "ATHENA_TIMEOUT_AND_TERMINAL_FAILURE_OK",
+        "REVISION_CACHE_INVALIDATION_AND_FAIL_CLOSED_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_performance_safety_performance.log",
+      "bytes": 713,
+      "sha256": "3ca329ef508bbd68a3091bfee497a6d04625d217f01ed6cb32ac16f487fb52cd",
+      "test_markers": [
+        "ATHENA_TIMEOUT_AND_TERMINAL_FAILURE_OK",
+        "REVISION_CACHE_INVALIDATION_AND_FAIL_CLOSED_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_registration_smoke_final.log",
+      "bytes": 1941,
+      "sha256": "91c653fb99f56971ef5c5025a6f2c14453b8e63aaf80dc10e4970d335502c9d9",
+      "test_markers": [
+        "AUTH_NAVIGATION_AND_SIGNUP_OK",
+        "LOGIN_RETRY_OK",
+        "REGISTRATION_LOGIN_FALLBACK_PREFILLS_EMAIL_OK",
+        "USER_AND_ADMIN_EMAIL_LOGIN_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_registration_smoke_optimized_final.log",
+      "bytes": 1941,
+      "sha256": "6cbb25826510378a83d661f947b92a5e50846b1ea3a0b73ba704110205c5ba48",
+      "test_markers": [
+        "AUTH_NAVIGATION_AND_SIGNUP_OK",
+        "LOGIN_RETRY_OK",
+        "REGISTRATION_LOGIN_FALLBACK_PREFILLS_EMAIL_OK",
+        "USER_AND_ADMIN_EMAIL_LOGIN_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_registration_smoke_performance.log",
+      "bytes": 1941,
+      "sha256": "1ed54634fae4e06fbab19b8826684194320a536ae4e1a552b2ec2b3bea95b0dc",
+      "test_markers": [
+        "AUTH_NAVIGATION_AND_SIGNUP_OK",
+        "LOGIN_RETRY_OK",
+        "REGISTRATION_LOGIN_FALLBACK_PREFILLS_EMAIL_OK",
+        "USER_AND_ADMIN_EMAIL_LOGIN_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_vietnamese_local.log",
+      "bytes": 3739,
+      "sha256": "36ede3729beec5edb5b61264f28be61ebc35f3a7044d3051cb6ce5da7829ba41",
+      "test_markers": [
+        "VIETNAMESE_CRAWL_AND_QUALITY_OK",
+        "VIETNAMESE_PUBLIC_DASHBOARD_OK",
+        "VIETNAMESE_SYSTEM_STATUS_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_vietnamese_smoke_final.log",
+      "bytes": 11520,
+      "sha256": "2aebda2b770b2e135ce329d4a5eeb46c17030848259b758e93ce6e97d63fb775",
+      "test_markers": [
+        "PENDING_ACTION_CONFIRMATION_SAVE_AND_APPLY_OK",
+        "VIETNAMESE_CRAWL_AND_QUALITY_OK",
+        "VIETNAMESE_PUBLIC_DASHBOARD_OK",
+        "VIETNAMESE_SYSTEM_STATUS_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_vietnamese_smoke_optimized_final.log",
+      "bytes": 11520,
+      "sha256": "7778d5cdd9426bcc96b60ddcfdb19b3724cd513bfc21e24fcd4113237e7504c4",
+      "test_markers": [
+        "PENDING_ACTION_CONFIRMATION_SAVE_AND_APPLY_OK",
+        "VIETNAMESE_CRAWL_AND_QUALITY_OK",
+        "VIETNAMESE_PUBLIC_DASHBOARD_OK",
+        "VIETNAMESE_SYSTEM_STATUS_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    },
+    {
+      "path": "data/control/ui_vietnamese_smoke_performance.log",
+      "bytes": 11520,
+      "sha256": "4534dc8ad7cacb3e1b8035e7d8df34c566fdabc7f74a644b4816586b4eb8feac",
+      "test_markers": [
+        "PENDING_ACTION_CONFIRMATION_SAVE_AND_APPLY_OK",
+        "VIETNAMESE_CRAWL_AND_QUALITY_OK",
+        "VIETNAMESE_PUBLIC_DASHBOARD_OK",
+        "VIETNAMESE_SYSTEM_STATUS_OK"
+      ],
+      "reason": "AppTest/fake-client stdout; no runtime input; numeric benchmark JSON and reports retained"
+    }
+  ],
+  "checks": {
+    "archive_bytes_preserved": 7,
+    "renamed_page_content_identical": true,
+    "syntax_files": 79,
+    "all_project_python_names_snake_case": true,
+    "protected_baseline": 372,
+    "removed_only_verified_test_logs": [
+      "data/control/performance_after.log",
+      "data/control/performance_before.log",
+      "data/control/ui_moderation_local.log",
+      "data/control/ui_moderation_smoke_final.log",
+      "data/control/ui_moderation_smoke_optimized_final.log",
+      "data/control/ui_moderation_smoke_performance.log",
+      "data/control/ui_performance_safety_final.log",
+      "data/control/ui_performance_safety_optimized_final.log",
+      "data/control/ui_performance_safety_performance.log",
+      "data/control/ui_registration_smoke_final.log",
+      "data/control/ui_registration_smoke_optimized_final.log",
+      "data/control/ui_registration_smoke_performance.log",
+      "data/control/ui_vietnamese_local.log",
+      "data/control/ui_vietnamese_smoke_final.log",
+      "data/control/ui_vietnamese_smoke_optimized_final.log",
+      "data/control/ui_vietnamese_smoke_performance.log"
+    ],
+    "protected_changed_during_concurrent_activity": [],
+    "protected_added_during_concurrent_activity": [],
+    "protected_baseline_unchanged": 356,
+    "checked_at_utc": "2026-10-31T03:16:19.080635+00:00"
+  },
+  "tests": {
+    "unit_before": {
+      "passed": 95,
+      "seconds": 42.773
+    },
+    "unit_after": {
+      "passed": 95,
+      "seconds": 44.475
+    },
+    "ui_smoke_passed": 4,
+    "navigation_order_and_URL": "PASS",
+    "offline_imports": 26,
+    "streamlit_health": "200 ok; test server terminated",
+    "export_zip_checks": {
+      "ec2": 124,
+      "phase3": 124
+    },
+    "export_tar_entries": 102
+  },
+  "aws_calls": 0,
+  "deployed": false,
+  "rollback_directory": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\vnjob-refactor-20261031",
+  "post_inventory": {
+    "files": 14360,
+    "folders": 2771,
+    "bytes": 520967490,
+    "measured_at_utc": "2026-10-31T03:17:56.692510+00:00",
+    "unexpected_missing_paths": []
+  },
+  "deleted_artifact_bytes": 93951
+}

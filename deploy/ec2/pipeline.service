@@ -1,0 +1,23 @@
+[Unit]
+Description=Vietnam IT Job Market daily pipeline
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=vnjob
+Group=vnjob
+WorkingDirectory=/opt/vn-it-job-market
+EnvironmentFile=/etc/vn-it-job-market.env
+ExecStart=/opt/vn-it-job-market/.venv/bin/python deploy/ec2/run_pipeline.py
+ExecStopPost=/opt/vn-it-job-market/.venv/bin/python deploy/ec2/report_pipeline_exit.py
+TimeoutStartSec=8h
+Nice=10
+CPUWeight=20
+IOWeight=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/vn-it-job-market/data

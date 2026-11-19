@@ -1,0 +1,356 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Single EC2 preparation: t3.small Ubuntu, no inbound ports, existing data services unchanged",
+  "Parameters": {
+    "ImageId": {
+      "Type": "AWS::EC2::Image::Id"
+    },
+    "VpcId": {
+      "Type": "AWS::EC2::VPC::Id"
+    },
+    "SubnetId": {
+      "Type": "AWS::EC2::Subnet::Id"
+    },
+    "ReleaseKey": {
+      "Type": "String",
+      "AllowedPattern": "deploy/ec2/[a-zA-Z0-9/_.-]+[.]tar[.]gz"
+    }
+  },
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ec2.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+        ],
+        "Policies": [
+          {
+            "PolicyName": "ExistingProjectRuntime",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "Existing0ListOnlyUserPrefix",
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucket",
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an",
+                  "Condition": {
+                    "StringLike": {
+                      "s3:prefix": [
+                        "users/",
+                        "users/*"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Sid": "Existing0ReadWriteUserData",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject"
+                  ],
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/users/*"
+                },
+                {
+                  "Sid": "Existing1ListModerationControl",
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucket",
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an",
+                  "Condition": {
+                    "StringLike": {
+                      "s3:prefix": [
+                        "control/moderation/",
+                        "control/moderation/*"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Sid": "Existing1ReadWriteModerationControl",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject"
+                  ],
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/control/moderation/job_moderation.json"
+                },
+                {
+                  "Sid": "Existing1ReadModerationViewMetadata",
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:ap-southeast-1:381924757765:catalog",
+                    "arn:aws:glue:ap-southeast-1:381924757765:database/vn_it_job_market",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_moderation_control",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_deleted_jobs",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_jobs",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_job_skills"
+                  ]
+                },
+                {
+                  "Sid": "Existing2ReadModerationState",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:BatchGetItem",
+                    "dynamodb:Scan"
+                  ],
+                  "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation"
+                },
+                {
+                  "Sid": "Existing2ReadAuditPages",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation-audit"
+                },
+                {
+                  "Sid": "Existing2TransactionalStateWritesOnly",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation",
+                  "Condition": {
+                    "ForAnyValue:StringEquals": {
+                      "dynamodb:EnclosingOperation": [
+                        "TransactWriteItems"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Sid": "Existing2TransactionalAuditAppendOnly",
+                  "Effect": "Allow",
+                  "Action": "dynamodb:PutItem",
+                  "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation-audit",
+                  "Condition": {
+                    "ForAnyValue:StringEquals": {
+                      "dynamodb:EnclosingOperation": [
+                        "TransactWriteItems"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Sid": "Existing2ReadWriteAthenaProjection",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject"
+                  ],
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/control/moderation/job_moderation.json"
+                },
+                {
+                  "Sid": "Existing2ReadPhase3ViewMetadata",
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:ap-southeast-1:381924757765:catalog",
+                    "arn:aws:glue:ap-southeast-1:381924757765:database/vn_it_job_market",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_moderation_control_v3",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_deleted_jobs_v3",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_jobs_v3",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_job_skills_v3"
+                  ]
+                },
+                {
+                  "Sid": "BucketRegion",
+                  "Effect": "Allow",
+                  "Action": "s3:GetBucketLocation",
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an"
+                },
+                {
+                  "Sid": "ListPipelinePrefixes",
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucket",
+                  "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an",
+                  "Condition": {
+                    "StringLike": {
+                      "s3:prefix": [
+                        "analytics/itviec/",
+                        "analytics/itviec/*",
+                        "clean/itviec/*",
+                        "control/athena-results/*",
+                        "pipeline-runs/*",
+                        "deploy/ec2/*"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Sid": "ReadPipelineAndRelease",
+                  "Effect": "Allow",
+                  "Action": "s3:GetObject",
+                  "Resource": [
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/analytics/itviec/*",
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/clean/itviec/*",
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/control/athena-results/*",
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/deploy/ec2/*"
+                  ]
+                },
+                {
+                  "Sid": "PublishPipeline",
+                  "Effect": "Allow",
+                  "Action": "s3:PutObject",
+                  "Resource": [
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/analytics/itviec/current_jobs.parquet",
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/pipeline-runs/*",
+                    "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/control/athena-results/*"
+                  ]
+                },
+                {
+                  "Sid": "RunReadOnlyAthenaQueries",
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:StartQueryExecution",
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StopQueryExecution",
+                    "athena:GetWorkGroup"
+                  ],
+                  "Resource": "arn:aws:athena:ap-southeast-1:381924757765:workgroup/primary"
+                },
+                {
+                  "Sid": "ReadCatalog",
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:ap-southeast-1:381924757765:catalog",
+                    "arn:aws:glue:ap-southeast-1:381924757765:database/vn_it_job_market",
+                    "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/*"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Profile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "Role"
+          }
+        ]
+      }
+    },
+    "SecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "SSM management only; HTTPS inbound added after domain decision",
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "SecurityGroupIngress": [],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "-1",
+            "CidrIp": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    "Instance": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": {
+          "Ref": "ImageId"
+        },
+        "InstanceType": "t3.small",
+        "IamInstanceProfile": {
+          "Ref": "Profile"
+        },
+        "MetadataOptions": {
+          "HttpTokens": "required",
+          "HttpEndpoint": "enabled"
+        },
+        "CreditSpecification": {
+          "CPUCredits": "standard"
+        },
+        "NetworkInterfaces": [
+          {
+            "DeviceIndex": "0",
+            "AssociatePublicIpAddress": true,
+            "SubnetId": {
+              "Ref": "SubnetId"
+            },
+            "GroupSet": [
+              {
+                "Ref": "SecurityGroup"
+              }
+            ]
+          }
+        ],
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/sda1",
+            "Ebs": {
+              "VolumeSize": 30,
+              "VolumeType": "gp3",
+              "Encrypted": true,
+              "DeleteOnTermination": true
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "vn-it-job-market"
+          },
+          {
+            "Key": "Project",
+            "Value": "vn-it-job-market"
+          }
+        ],
+        "UserData": {
+          "Fn::Base64": {
+            "Fn::Sub": "#!/bin/bash\nset -euo pipefail\nexec > >(tee /var/log/vnjob-bootstrap.log) 2>&1\nexport DEBIAN_FRONTEND=noninteractive\nsed -i 's|http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g; s|http://security.ubuntu.com/ubuntu|https://security.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources\napt-get -o Acquire::Retries=3 update\napt-get install -y python3-boto3\nmkdir -p /opt/vn-it-job-market\npython3 - <<'PY'\nimport boto3\nboto3.client('s3', region_name='ap-southeast-1').download_file('vn-it-job-market-data-381924757765-ap-southeast-1-an', '${ReleaseKey}', '/tmp/vnjob-source.tar.gz')\nPY\ntar -xzf /tmp/vnjob-source.tar.gz -C /opt/vn-it-job-market\nbash /opt/vn-it-job-market/deploy/ec2/install.sh\n"
+          }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "InstanceId": {
+      "Value": {
+        "Ref": "Instance"
+      }
+    },
+    "SecurityGroupId": {
+      "Value": {
+        "Ref": "SecurityGroup"
+      }
+    }
+  }
+}

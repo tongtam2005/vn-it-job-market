@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "seconds": 69.143,
+    "unit_summary": "orageManager\n2026-11-01 20:35:54.133 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n2026-11-01 20:35:54.134 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n2026-11-01 20:35:54.134 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n........................................2026-11-01 20:36:17.194 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n.2026-11-01 20:36:17.210 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n2026-11-01 20:36:17.212 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n2026-11-01 20:36:17.213 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n2026-11-01 20:36:17.213 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n....................2026-11-01 20:36:27.541 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n2026-11-01 20:36:27.541 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager\n.....................................................................................\n----------------------------------------------------------------------\nRan 146 tests in 66.962s\n\nOK\n"
+  },
+  {
+    "command": [
+      "tests/ui_registration_smoke.py"
+    ],
+    "exit_code": 0,
+    "seconds": 10.158
+  },
+  {
+    "command": [
+      "tests/ui_moderation_smoke.py"
+    ],
+    "exit_code": 0,
+    "seconds": 4.266
+  },
+  {
+    "command": [
+      "tests/ui_vietnamese_smoke.py"
+    ],
+    "exit_code": 0,
+    "seconds": 17.639
+  },
+  {
+    "command": [
+      "tests/ui_performance_safety.py"
+    ],
+    "exit_code": 0,
+    "seconds": 4.151
+  },
+  {
+    "command": [
+      "tests/ui_account_improvements.py"
+    ],
+    "exit_code": 0,
+    "seconds": 7.311
+  },
+  {
+    "command": [
+      "tests/ui_analytics_smoke.py"
+    ],
+    "exit_code": 0,
+    "seconds": 7.218
+  }
+]

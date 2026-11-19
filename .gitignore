@@ -1,0 +1,46 @@
+.streamlit/secrets.toml
+.streamlit/secrets.toml.phase2.bak
+.streamlit/secrets.toml.phase3.bak
+.venv/
+__pycache__/
+*.pyc
+data/user/
+data/control/
+data/releases/
+data/tools/
+data/runs/
+
+# Local generated caches and validation outputs
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+test-results/
+logs/
+*.log
+.streamlit/cache/
+
+# Local credentials and future migration backups (never publish)
+.aws/
+.streamlit/secrets.toml.*.bak
+
+# Disposable local work and environment files
+# Runtime datasets, user records, backups and deployment artifacts stay local.
+/data/
+*.pem
+*.key
+*.pfx
+*.p12
+*.credentials
+*.tmp
+tmp/
+temp/
+.cache/
+.env
+.env.*
+!.env.example
+!.env.*.example

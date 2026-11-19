@@ -1,0 +1,50 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadModerationState",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:BatchGetItem", "dynamodb:Scan"],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation"
+    },
+    {
+      "Sid": "ReadAuditPages",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Query"],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation-audit"
+    },
+    {
+      "Sid": "TransactionalStateWritesOnly",
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem", "dynamodb:UpdateItem"],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation",
+      "Condition": {"ForAnyValue:StringEquals": {"dynamodb:EnclosingOperation": ["TransactWriteItems"]}}
+    },
+    {
+      "Sid": "TransactionalAuditAppendOnly",
+      "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:381924757765:table/vn-it-job-market-moderation-audit",
+      "Condition": {"ForAnyValue:StringEquals": {"dynamodb:EnclosingOperation": ["TransactWriteItems"]}}
+    },
+    {
+      "Sid": "ReadWriteAthenaProjection",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/control/moderation/job_moderation.json"
+    },
+    {
+      "Sid": "ReadPhase3ViewMetadata",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:ap-southeast-1:381924757765:catalog",
+        "arn:aws:glue:ap-southeast-1:381924757765:database/vn_it_job_market",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_moderation_control_v3",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_deleted_jobs_v3",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_jobs_v3",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_job_skills_v3"
+      ]
+    }
+  ]
+}

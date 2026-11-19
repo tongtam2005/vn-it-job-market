@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListModerationControl",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an",
+      "Condition": {"StringLike": {"s3:prefix": ["control/moderation/", "control/moderation/*"]}}
+    },
+    {
+      "Sid": "ReadWriteModerationControl",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::vn-it-job-market-data-381924757765-ap-southeast-1-an/control/moderation/job_moderation.json"
+    },
+    {
+      "Sid": "ReadModerationViewMetadata",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:ap-southeast-1:381924757765:catalog",
+        "arn:aws:glue:ap-southeast-1:381924757765:database/vn_it_job_market",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_moderation_control",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_deleted_jobs",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_jobs",
+        "arn:aws:glue:ap-southeast-1:381924757765:table/vn_it_job_market/itviec_active_job_skills"
+      ]
+    }
+  ]
+}

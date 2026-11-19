@@ -1,0 +1,497 @@
+{
+  "Backend": {
+    "jobs": 140,
+    "top_skills": [
+      {
+        "skill": "Java",
+        "job_count": 75,
+        "percentage": 53.57142857142857
+      },
+      {
+        "skill": "Spring Boot",
+        "job_count": 44,
+        "percentage": 31.428571428571427
+      },
+      {
+        "skill": "English",
+        "job_count": 39,
+        "percentage": 27.857142857142858
+      },
+      {
+        "skill": "SQL",
+        "job_count": 31,
+        "percentage": 22.142857142857142
+      },
+      {
+        "skill": "Spring",
+        "job_count": 27,
+        "percentage": 19.285714285714285
+      },
+      {
+        "skill": "AWS",
+        "job_count": 25,
+        "percentage": 17.857142857142858
+      },
+      {
+        "skill": "Golang",
+        "job_count": 25,
+        "percentage": 17.857142857142858
+      },
+      {
+        "skill": "AI",
+        "job_count": 24,
+        "percentage": 17.142857142857142
+      },
+      {
+        "skill": "Microservices",
+        "job_count": 24,
+        "percentage": 17.142857142857142
+      },
+      {
+        "skill": "API",
+        "job_count": 22,
+        "percentage": 15.714285714285714
+      }
+    ]
+  },
+  "Frontend": {
+    "jobs": 81,
+    "top_skills": [
+      {
+        "skill": "ReactJS",
+        "job_count": 61,
+        "percentage": 75.30864197530865
+      },
+      {
+        "skill": "NodeJS",
+        "job_count": 33,
+        "percentage": 40.74074074074074
+      },
+      {
+        "skill": "TypeScript",
+        "job_count": 30,
+        "percentage": 37.03703703703704
+      },
+      {
+        "skill": "JavaScript",
+        "job_count": 23,
+        "percentage": 28.395061728395063
+      },
+      {
+        "skill": "English",
+        "job_count": 20,
+        "percentage": 24.691358024691358
+      },
+      {
+        "skill": "Angular",
+        "job_count": 17,
+        "percentage": 20.987654320987655
+      },
+      {
+        "skill": "Java",
+        "job_count": 15,
+        "percentage": 18.51851851851852
+      },
+      {
+        "skill": "SQL",
+        "job_count": 12,
+        "percentage": 14.814814814814815
+      },
+      {
+        "skill": "VueJS",
+        "job_count": 12,
+        "percentage": 14.814814814814815
+      },
+      {
+        "skill": "NextJS",
+        "job_count": 11,
+        "percentage": 13.580246913580247
+      }
+    ]
+  },
+  "Data": {
+    "jobs": 51,
+    "top_skills": [
+      {
+        "skill": "Python",
+        "job_count": 30,
+        "percentage": 58.8235294117647
+      },
+      {
+        "skill": "SQL",
+        "job_count": 29,
+        "percentage": 56.86274509803921
+      },
+      {
+        "skill": "Data Engineer",
+        "job_count": 20,
+        "percentage": 39.21568627450981
+      },
+      {
+        "skill": "Data Analysis",
+        "job_count": 13,
+        "percentage": 25.49019607843137
+      },
+      {
+        "skill": "AWS",
+        "job_count": 12,
+        "percentage": 23.529411764705884
+      },
+      {
+        "skill": "Power BI",
+        "job_count": 9,
+        "percentage": 17.647058823529413
+      },
+      {
+        "skill": "Data Science",
+        "job_count": 8,
+        "percentage": 15.686274509803921
+      },
+      {
+        "skill": "ETL",
+        "job_count": 8,
+        "percentage": 15.686274509803921
+      },
+      {
+        "skill": "AI",
+        "job_count": 7,
+        "percentage": 13.72549019607843
+      },
+      {
+        "skill": "Azure",
+        "job_count": 7,
+        "percentage": 13.72549019607843
+      }
+    ]
+  },
+  "AI / ML": {
+    "jobs": 110,
+    "top_skills": [
+      {
+        "skill": "AI",
+        "job_count": 81,
+        "percentage": 73.63636363636364
+      },
+      {
+        "skill": "Python",
+        "job_count": 57,
+        "percentage": 51.81818181818182
+      },
+      {
+        "skill": "LLM",
+        "job_count": 37,
+        "percentage": 33.63636363636363
+      },
+      {
+        "skill": "Machine Learning",
+        "job_count": 31,
+        "percentage": 28.181818181818183
+      },
+      {
+        "skill": "English",
+        "job_count": 24,
+        "percentage": 21.818181818181817
+      },
+      {
+        "skill": "NLP",
+        "job_count": 19,
+        "percentage": 17.272727272727273
+      },
+      {
+        "skill": "Computer Vision",
+        "job_count": 14,
+        "percentage": 12.727272727272727
+      },
+      {
+        "skill": "Deep Learning",
+        "job_count": 12,
+        "percentage": 10.909090909090908
+      },
+      {
+        "skill": "Golang",
+        "job_count": 10,
+        "percentage": 9.090909090909092
+      },
+      {
+        "skill": "NodeJS",
+        "job_count": 10,
+        "percentage": 9.090909090909092
+      }
+    ]
+  },
+  "DevOps / Cloud": {
+    "jobs": 89,
+    "top_skills": [
+      {
+        "skill": "DevOps",
+        "job_count": 59,
+        "percentage": 66.29213483146067
+      },
+      {
+        "skill": "Kubernetes",
+        "job_count": 41,
+        "percentage": 46.06741573033708
+      },
+      {
+        "skill": "CI/CD",
+        "job_count": 38,
+        "percentage": 42.69662921348315
+      },
+      {
+        "skill": "AWS",
+        "job_count": 37,
+        "percentage": 41.57303370786517
+      },
+      {
+        "skill": "Docker",
+        "job_count": 33,
+        "percentage": 37.07865168539326
+      },
+      {
+        "skill": "Cloud",
+        "job_count": 30,
+        "percentage": 33.70786516853933
+      },
+      {
+        "skill": "Terraform",
+        "job_count": 23,
+        "percentage": 25.84269662921348
+      },
+      {
+        "skill": "English",
+        "job_count": 17,
+        "percentage": 19.10112359550562
+      },
+      {
+        "skill": "Python",
+        "job_count": 15,
+        "percentage": 16.853932584269664
+      },
+      {
+        "skill": "Linux",
+        "job_count": 13,
+        "percentage": 14.606741573033707
+      }
+    ]
+  },
+  "Mobile": {
+    "jobs": 44,
+    "top_skills": [
+      {
+        "skill": "English",
+        "job_count": 15,
+        "percentage": 34.09090909090909
+      },
+      {
+        "skill": "Kotlin",
+        "job_count": 15,
+        "percentage": 34.09090909090909
+      },
+      {
+        "skill": "Android",
+        "job_count": 14,
+        "percentage": 31.818181818181817
+      },
+      {
+        "skill": "AI",
+        "job_count": 11,
+        "percentage": 25.0
+      },
+      {
+        "skill": "Mobile Apps",
+        "job_count": 11,
+        "percentage": 25.0
+      },
+      {
+        "skill": "Java",
+        "job_count": 10,
+        "percentage": 22.727272727272727
+      },
+      {
+        "skill": "iOS",
+        "job_count": 9,
+        "percentage": 20.454545454545453
+      },
+      {
+        "skill": "Clean Architecture",
+        "job_count": 8,
+        "percentage": 18.181818181818183
+      },
+      {
+        "skill": "Swift",
+        "job_count": 8,
+        "percentage": 18.181818181818183
+      },
+      {
+        "skill": "MVVM",
+        "job_count": 7,
+        "percentage": 15.909090909090908
+      }
+    ]
+  },
+  "QA / Testing": {
+    "jobs": 85,
+    "top_skills": [
+      {
+        "skill": "QA QC",
+        "job_count": 50,
+        "percentage": 58.8235294117647
+      },
+      {
+        "skill": "Automation Test",
+        "job_count": 47,
+        "percentage": 55.294117647058826
+      },
+      {
+        "skill": "Tester",
+        "job_count": 43,
+        "percentage": 50.588235294117645
+      },
+      {
+        "skill": "English",
+        "job_count": 34,
+        "percentage": 40.0
+      },
+      {
+        "skill": "Python",
+        "job_count": 22,
+        "percentage": 25.88235294117647
+      },
+      {
+        "skill": "API",
+        "job_count": 18,
+        "percentage": 21.176470588235293
+      },
+      {
+        "skill": "Playwright",
+        "job_count": 17,
+        "percentage": 20.0
+      },
+      {
+        "skill": "AI",
+        "job_count": 14,
+        "percentage": 16.470588235294116
+      },
+      {
+        "skill": "CI/CD",
+        "job_count": 14,
+        "percentage": 16.470588235294116
+      },
+      {
+        "skill": "Selenium",
+        "job_count": 14,
+        "percentage": 16.470588235294116
+      }
+    ]
+  },
+  "Security": {
+    "jobs": 50,
+    "top_skills": [
+      {
+        "skill": "Security",
+        "job_count": 24,
+        "percentage": 48.0
+      },
+      {
+        "skill": "English",
+        "job_count": 18,
+        "percentage": 36.0
+      },
+      {
+        "skill": "Cybersecurity",
+        "job_count": 15,
+        "percentage": 30.0
+      },
+      {
+        "skill": "Python",
+        "job_count": 12,
+        "percentage": 24.0
+      },
+      {
+        "skill": "Cloud Security",
+        "job_count": 11,
+        "percentage": 22.0
+      },
+      {
+        "skill": "Penetration Testing",
+        "job_count": 10,
+        "percentage": 20.0
+      },
+      {
+        "skill": "Cloud",
+        "job_count": 9,
+        "percentage": 18.0
+      },
+      {
+        "skill": "AWS",
+        "job_count": 8,
+        "percentage": 16.0
+      },
+      {
+        "skill": "Pentest",
+        "job_count": 7,
+        "percentage": 14.0
+      },
+      {
+        "skill": "SIEM",
+        "job_count": 7,
+        "percentage": 14.0
+      }
+    ]
+  },
+  "Khác": {
+    "jobs": 333,
+    "top_skills": [
+      {
+        "skill": "English",
+        "job_count": 104,
+        "percentage": 31.23123123123123
+      },
+      {
+        "skill": "Business Analysis",
+        "job_count": 65,
+        "percentage": 19.51951951951952
+      },
+      {
+        "skill": "SQL",
+        "job_count": 59,
+        "percentage": 17.71771771771772
+      },
+      {
+        "skill": "Agile",
+        "job_count": 52,
+        "percentage": 15.615615615615615
+      },
+      {
+        "skill": "Project Management",
+        "job_count": 44,
+        "percentage": 13.213213213213214
+      },
+      {
+        "skill": "Python",
+        "job_count": 41,
+        "percentage": 12.312312312312311
+      },
+      {
+        "skill": "AI",
+        "job_count": 36,
+        "percentage": 10.81081081081081
+      },
+      {
+        "skill": "Java",
+        "job_count": 31,
+        "percentage": 9.30930930930931
+      },
+      {
+        "skill": "Scrum",
+        "job_count": 30,
+        "percentage": 9.00900900900901
+      },
+      {
+        "skill": "AWS",
+        "job_count": 27,
+        "percentage": 8.108108108108109
+      }
+    ]
+  }
+}

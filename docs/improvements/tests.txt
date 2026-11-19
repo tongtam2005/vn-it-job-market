@@ -1,0 +1,13 @@
+['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py']: PASS
+...........................................2026-11-01 14:57:16.886 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-01 14:57:16.887 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+.........................................................................
+----------------------------------------------------------------------
+Ran 116 tests in 60.111s
+
+OK
+
+['tests/ui_registration_smoke.py']: PASS
+['tests/ui_moderation_smoke.py']: PASS
+['tests/ui_vietnamese_smoke.py']: PASS
+['tests/ui_performance_safety.py']: PASS
