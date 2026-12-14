@@ -1,7 +1,10 @@
 import json
-from datetime import datetime, date, time
+import os
+from datetime import datetime, date, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+RETENTION_DAYS = int(os.environ.get("EXPIRED_RETENTION_DAYS", "180"))
 
 
 # ============================================================
@@ -68,6 +71,34 @@ def current_time():
     ).isoformat(
         timespec="seconds"
     )
+
+
+def parse_expired_reference(job):
+    """Resolve the timestamp from which the 6-month expired retention countdown starts."""
+    for field in ("expired_date", "expired_at", "last_seen", "crawl_time", "first_seen"):
+        value = job.get(field)
+        if not value:
+            continue
+        try:
+            text = str(value).strip()
+            if len(text) == 10:
+                return datetime.combine(date.fromisoformat(text), time.max, ZoneInfo("Asia/Ho_Chi_Minh"))
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+            return parsed
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def retention_exceeded(job, observed_at, retention_days=RETENTION_DAYS):
+    if job.get("status") != "EXPIRED":
+        return False
+    ref = parse_expired_reference(job)
+    if ref is None:
+        return False
+    return (observed_at - ref) >= timedelta(days=retention_days)
 
 
 def deadline_passed(value, observed_at):
@@ -751,6 +782,19 @@ def main():
                 events.append(event)
                 expired_count += 1
 
+    purged_ids = [
+        job_id for job_id, job in next_current.items()
+        if retention_exceeded(job, observed_at, RETENTION_DAYS)
+    ]
+    purged_count = 0
+    for job_id in purged_ids:
+        purged_job = next_current.pop(job_id)
+        purged_count += 1
+        purge_event = create_expired_event(purged_job, processed_at)
+        purge_event["event_type"] = "PURGED_EXPIRED"
+        purge_event["reason"] = f"EXPIRED_RETENTION_{RETENTION_DAYS}D_EXCEEDED"
+        events.append(purge_event)
+
     next_jobs = list(
         next_current.values()
     )
@@ -783,6 +827,9 @@ def main():
 
         "expired_count":
             expired_count,
+
+        "purged_count":
+            purged_count,
 
         "current_count":
             len(next_jobs)
