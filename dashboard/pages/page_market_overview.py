@@ -121,9 +121,19 @@ def render_page():
             return []
         return sorted(str(v) for v in jobs[column].dropna().unique().tolist() if str(v).strip())
 
-    filter_icon = lucide_svg("filter", size=15, color="#2563EB")
+    active_count = sum([
+        bool(str(st.session_state.get("market_filter_keyword", "")).strip()),
+        bool(st.session_state.get("market_filter_job_role")),
+        bool(st.session_state.get("market_filter_location")),
+        bool(st.session_state.get("market_filter_level")),
+        bool(st.session_state.get("market_filter_experience")),
+        bool(st.session_state.get("market_filter_company")),
+        bool(st.session_state.get("market_filter_salary")),
+    ])
+    count_badge = f'<span class="bi-sidebar-count">{active_count} đang lọc</span>' if active_count else ""
+    filter_icon = lucide_svg("filter", size=15, color="#FFFFFF")
     st.sidebar.markdown(
-        f'<div class="bi-sidebar-title">{filter_icon}<span>Bộ lọc tìm kiếm</span></div>',
+        f'<div class="bi-sidebar-title"><span class="bi-sidebar-title-left">{filter_icon}<span>Bộ lọc tìm kiếm</span></span>{count_badge}</div>',
         unsafe_allow_html=True,
     )
     with st.sidebar.form("market_filters_form", border=False):

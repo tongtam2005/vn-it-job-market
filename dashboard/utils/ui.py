@@ -248,33 +248,33 @@ h1, h2, h3, h4 {
   line-height: 1.5 !important;
   opacity: 1 !important;
 }
-/* Clean White Sidebar */
+/* Soft Sky-Blue Glass Sidebar */
 [data-testid="stSidebar"] {
-  background: #FFFFFF !important;
-  border-right: 1px solid var(--ui-border) !important;
-  box-shadow: none !important;
+  background: linear-gradient(180deg, #E0F2FE 0%, #EFF6FF 34%, #F8FAFF 75%, #FFFFFF 100%) !important;
+  border-right: 1px solid #BFDBFE !important;
+  box-shadow: 4px 0 22px rgba(37, 99, 235, 0.07) !important;
 }
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] {
   background: transparent !important;
 }
 @media (min-width: 769px) {
   [data-testid="stSidebar"][aria-expanded="true"] {
-    min-width: 280px !important;
-    max-width: 280px !important;
+    min-width: 292px !important;
+    max-width: 292px !important;
   }
 }
 [data-testid="stSidebarNavItems"] header, [data-testid="stSidebarNavSeparator"] {
   font-size: 11.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
-  color: var(--ui-muted) !important;
+  color: #1E40AF !important;
 }
 [data-testid="stSidebarNavLink"] {
-  border-radius: 8px !important;
-  padding: 0.48rem 0.75rem !important;
-  margin: 2px 4px !important;
-  color: var(--ui-text-sec) !important;
+  border-radius: 10px !important;
+  padding: 0.5rem 0.8rem !important;
+  margin: 3px 4px !important;
+  color: #334155 !important;
 }
 [data-testid="stSidebarNavLink"] span {
   font-size: 14px !important;
@@ -282,29 +282,84 @@ h1, h2, h3, h4 {
   color: inherit !important;
 }
 [data-testid="stSidebarNavLink"]:hover {
-  background: #F8FAFC !important;
-  color: var(--ui-text) !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  color: #0F172A !important;
 }
 [data-testid="stSidebarNavLink"][aria-current="page"] {
-  background: #EFF6FF !important;
-  color: var(--ui-primary) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #BFDBFE !important;
+  color: #1D4ED8 !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.10), inset 3px 0 0 #2563EB !important;
 }
 [data-testid="stSidebarNavLink"][aria-current="page"] span {
-  font-weight: 600 !important;
-  color: var(--ui-primary) !important;
+  font-weight: 700 !important;
+  color: #1D4ED8 !important;
 }
 .bi-sidebar-title {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 60%, #0EA5E9 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 2px 0 14px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+}
+.bi-sidebar-title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bi-sidebar-count {
+  font-size: 11.5px;
   font-weight: 700;
   color: #1D4ED8;
-  background: #EFF6FF;
-  border: 1px solid #DBEAFE;
-  border-radius: 9px;
-  padding: 8px 12px;
-  margin: 2px 0 12px;
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #1E3A8A !important;
+}
+[data-testid="stSidebar"] [data-testid="stTextInputRootElement"],
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+  background-color: #FFFFFF !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.06) !important;
+}
+[data-testid="stSidebar"] [data-testid="stCheckbox"] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 10px !important;
+  padding: 9px 12px !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05) !important;
+}
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-primaryFormSubmit"] {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+}
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #93C5FD !important;
+  color: #1D4ED8 !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
+  background: #EFF6FF !important;
+  border-color: #2563EB !important;
 }
 /* Inputs & Labels */
 [data-testid="stWidgetLabel"] p {
@@ -1026,8 +1081,11 @@ div[data-testid="stDialog"] div[data-testid="stForm"] {
 }
 [data-testid="stSidebar"] .st-key-auth_panel {
   margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ui-border);
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #DBEAFE;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06);
 }
 @media (max-width: 768px) {
   .block-container { padding: 1rem 1rem 2rem !important; }
