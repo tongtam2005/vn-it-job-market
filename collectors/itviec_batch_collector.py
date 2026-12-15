@@ -1,6 +1,7 @@
 import os
 import json
 import math
+import random
 import sys
 import time
 from datetime import datetime, timezone
@@ -367,7 +368,10 @@ def main():
                 batch_urls
             ):
                 time.sleep(
-                    REQUEST_DELAY_SECONDS
+                    random.uniform(
+                        REQUEST_DELAY_SECONDS * 0.9,
+                        REQUEST_DELAY_SECONDS * 1.6,
+                    )
                 )
 
     # --------------------------------------------------------

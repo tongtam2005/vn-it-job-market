@@ -155,17 +155,11 @@ def _close_auth():
 @st.dialog("Tài khoản Vietnam IT Job Market", width="small", dismissible=False)
 def account_dialog():
     mode = st.session_state.get("auth_mode", "login")
-    st.markdown(dedent("""\
-    <style>
-    div[data-testid="stDialog"] div[role="dialog"] {border-radius:12px; border:1px solid rgba(0, 240, 255, 0.32);}
-    div[data-testid="stDialog"] div[data-testid="stForm"] {border:0; padding:0; background:transparent !important;}
-    div[data-testid="stDialog"] button[kind="primaryFormSubmit"] {width:100%; border-radius:6px;}
-    .auth-dialog-banner {padding:16px 18px; border-radius:8px; background:linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(99, 102, 241, 0.22)); border:1px solid rgba(0, 240, 255, 0.28); color:#F8FAFC; margin-bottom:16px;}
-    .auth-dialog-banner strong {display:block; font-size:17px; margin-bottom:4px; color:#FFFFFF;}
-    .auth-dialog-banner span {font-size:13px; color:#94A3B8;}
-    </style>
-    <div class="auth-dialog-banner"><strong>XÁC THỰC TRUY CẬP HỆ THỐNG</strong>
-    <span>Lưu việc làm, theo dõi tiến trình ứng tuyển và đồng bộ hồ sơ cá nhân.</span></div>"""), unsafe_allow_html=True)
+    st.markdown(
+        '<div class="auth-dialog-banner"><strong>Truy cập tài khoản hệ thống</strong>'
+        "<span>Lưu việc làm quan tâm, theo dõi tiến trình ứng tuyển và đồng bộ hồ sơ cá nhân.</span></div>",
+        unsafe_allow_html=True,
+    )
     with st.container(key="auth_form_card"):
 
         from auth.auth_user_register import registration_enabled, register_user

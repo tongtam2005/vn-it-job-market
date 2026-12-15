@@ -47,7 +47,7 @@ def table_page(frame, key):
     st.dataframe(
         shown,
         hide_index=True,
-        width="stretch",
+        use_container_width=True,
         height=min(480, 44 + 35 * len(frame)),
         column_config={"Liên kết": st.column_config.LinkColumn("Tin gốc ITviec", display_text="Mở tin gốc ↗")},
     )

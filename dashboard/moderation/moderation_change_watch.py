@@ -5,7 +5,7 @@ from core.core_render_request_cache import begin_render
 from moderation.moderation_store_local_json import get_moderation_store, ModerationError
 
 
-@st.fragment(run_every=10)
+@st.fragment(run_every=60)
 def watch_moderation():
     begin_render()
     try:
@@ -24,7 +24,9 @@ def watch_moderation():
             signature = store.signature()
     except (ModerationError, OSError, ValueError):
         signature = "unreadable"
-    previous = st.session_state.get("_moderation_signature", signature)
+    previous = st.session_state.get("_moderation_signature")
+    if signature == "unreadable":
+        return
     if (isinstance(signature, tuple) and signature and signature[0] == "dynamodb"
             and st.session_state.get("_audit_cursor") is not None
             and not isinstance(st.session_state._audit_cursor, dict)):
@@ -32,7 +34,7 @@ def watch_moderation():
         st.session_state.pop("_audit_cursor", None)
         st.session_state.pop("_audit_cursor_stack", None)
     st.session_state._moderation_signature = signature
-    if previous != signature:
+    if previous is not None and previous != "unreadable" and previous != signature:
         from datasource.datasource_jobs_athena_query import load_jobs, load_skills
         load_jobs.clear()
         load_skills.clear()

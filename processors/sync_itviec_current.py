@@ -728,29 +728,22 @@ def main():
 
         for job_id in missing_ids:
 
-            old_job = old_map[
+            old_job = next_current.get(
                 job_id
-            ]
+            )
+            if not old_job or old_job.get("status") == "EXPIRED":
+                continue
 
+            old_job["status"] = "EXPIRED"
+            old_job.setdefault("expired_at", processed_at)
             expired_count += 1
 
-            events.append(
-                create_expired_event(
-                    old_job,
-                    processed_at
-                )
+            event = create_expired_event(
+                old_job,
+                processed_at
             )
-
-            # CURRENT chi chua
-            # cac job ACTIVE.
-            #
-            # Job EXPIRED se bi
-            # loai khoi CURRENT.
-
-            next_current.pop(
-                job_id,
-                None
-            )
+            event["reason"] = "MISSING_FROM_FULL_SNAPSHOT"
+            events.append(event)
 
     else:
 

@@ -252,8 +252,9 @@ def main():
             ids = [job["job_id"] for job in jobs]
             if len(ids) != len(set(ids)):
                 raise ValueError("Duplicate job_id across batches")
+            is_full_snapshot = (partial_pages == 0 and discovered.get("coverage_checked") is True)
             aggregate = run_dir / "validated_snapshot.json"
-            aggregate.write_text(json.dumps({"jobs": jobs, "snapshot_complete": False}, ensure_ascii=False), encoding="utf-8")
+            aggregate.write_text(json.dumps({"jobs": jobs, "snapshot_complete": is_full_snapshot}, ensure_ascii=False), encoding="utf-8")
             staging = run_dir / "staged"
             seed = staging / "current/itviec/current_jobs.json"
             seed.parent.mkdir(parents=True, exist_ok=True)

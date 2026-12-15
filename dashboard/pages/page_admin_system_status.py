@@ -332,7 +332,7 @@ def render_page():
                     }
                     for item in recent_runs
                 ])
-                st.dataframe(history_df, width="stretch", hide_index=True, height=215)
+                st.dataframe(history_df, use_container_width=True, hide_index=True, height=215)
 
     # ------------------------------------------------------------------------
     # ROW 3: ASYMMETRIC INFRASTRUCTURE BENTO (5 : 7 SPLIT)
@@ -386,7 +386,7 @@ def render_page():
                 ],
             }
         )
-        st.dataframe(display_frame(pipeline_data), width="stretch", hide_index=True, height=255)
+        st.dataframe(display_frame(pipeline_data), use_container_width=True, hide_index=True, height=255)
 
 
 if __name__ == "__main__":

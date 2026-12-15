@@ -83,7 +83,7 @@ def run_athena_query(sql, timeout=90):
     return pd.DataFrame(rows, columns=columns)
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=3600, show_spinner="Đang tải dữ liệu từ Amazon Athena...")
 def _load_jobs(table, backend):
     df = run_athena_query(
         f"""
@@ -137,7 +137,7 @@ def _load_jobs(table, backend):
     return df
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=3600, show_spinner=False)
 def _load_skills(table, backend):
     df = run_athena_query(
         f"""

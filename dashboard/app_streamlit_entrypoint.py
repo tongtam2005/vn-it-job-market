@@ -23,11 +23,11 @@ st.set_page_config(
 
 apply_global_styles()
 render_hero_banner(
-    title="Vietnam IT Job Market Analytics",
-    subtitle="Nền tảng phân tích dữ liệu tuyển dụng, vector kỹ năng công nghệ và chỉ số nhân lực CNTT Việt Nam.",
-    eyebrow="TELEMETRY ONLINE // AP-SOUTHEAST-1",
-    tags=("REAL-TIME ANALYTICS", "SKILL VECTORS", "COMPENSATION MATRIX"),
-    icon="radar",
+    title="Thị trường việc làm CNTT Việt Nam",
+    subtitle="Theo dõi xu hướng tuyển dụng, mức lương và kỹ năng công nghệ được săn đón nhất.",
+    eyebrow="Dữ liệu trực tuyến · ITviec",
+    tags=("Xu hướng theo ngày", "Minh bạch mức lương", "Top vị trí & kỹ năng"),
+    icon="briefcase",
     show_vn_clock=True,
 )
 

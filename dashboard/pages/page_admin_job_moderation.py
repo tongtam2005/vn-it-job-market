@@ -220,7 +220,7 @@ def expired_retention_section():
                 "job_id": "Mã việc làm",
             }
         )
-        st.dataframe(df, hide_index=True, width="stretch", height=420)
+        st.dataframe(df, hide_index=True, use_container_width=True, height=420)
 
 
 def deleted_jobs_section():
@@ -241,7 +241,7 @@ def deleted_jobs_section():
         st.dataframe(
             display_frame(frame[["job_id", "title", "company", "location", "status", "deleted_at", "deleted_by", "reason", "details"]]),
             hide_index=True,
-            width="stretch",
+            use_container_width=True,
         )
         sel_c1, sel_c2 = st.columns([3, 1])
         with sel_c1:
@@ -384,7 +384,7 @@ def job_management():
                     st.dataframe(
                         display_frame(catalog[["title", "company", "location", "status", "job_id"]]),
                         hide_index=True,
-                        width="stretch",
+                        use_container_width=True,
                         height=410,
                     )
 
@@ -425,7 +425,7 @@ def job_management():
                 render_section_header("Chuỗi nhật ký kiểm duyệt (Immutable Audit Log)", "Truy xuất phân trang từ DynamoDB", icon="terminal")
                 cursor = st.session_state.get("_audit_cursor")
                 page = JobAdminService().get_audit_page(limit=50, cursor=cursor)
-                st.dataframe(display_frame(pd.DataFrame(page["records"])), hide_index=True, width="stretch")
+                st.dataframe(display_frame(pd.DataFrame(page["records"])), hide_index=True, use_container_width=True)
                 stack = st.session_state.get("_audit_cursor_stack", [])
                 previous, following = st.columns(2)
                 if previous.button("← TRANG TRƯỚC", disabled=not stack, width="stretch"):

@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from urllib.parse import urlparse, unquote
 
 
@@ -126,6 +127,9 @@ def extract_location(jobposting):
                     value
                 ).strip()
 
+                if value.casefold() in {"not available", "n/a", "none", "null", "unknown"}:
+                    continue
+
                 if value not in parts:
                     parts.append(
                         value
@@ -223,6 +227,67 @@ def to_number(value):
             return None
 
     return None
+
+
+def _parse_numeric_token(token):
+    """Parse number tokens with either ',' or '.' thousand separators (e.g. 2,500 or 3.000.000)."""
+    cleaned = str(token).strip()
+    if not cleaned:
+        return None
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", cleaned):
+        cleaned = cleaned.replace(".", "")
+    elif re.fullmatch(r"\d{1,3}(?:,\d{3})+", cleaned):
+        cleaned = cleaned.replace(",", "")
+    else:
+        cleaned = cleaned.replace(",", "")
+    try:
+        num = float(cleaned)
+        return int(num) if num.is_integer() else num
+    except ValueError:
+        return None
+
+
+def parse_salary_text(salary_text, default_currency=""):
+    """Extract (salary_min, salary_max, currency) from free-form salary strings like
+    'Up to $2000', '30-50M', '25 – 40 triệu', '18-20 tr VNĐ/tháng', '3.000.000 per month'.
+    """
+    text = str(salary_text or "").strip()
+    if not text or not re.search(r"\d", text):
+        return None, None, ""
+
+    low = text.lower()
+    is_million_unit = bool(re.search(r"\d\s*(?:m\b|m\+|mil\b|million|millions|tr\b|triệu|trieu)", low))
+    has_vnd_marker = bool(re.search(r"(?:vnd|vnđ|đ\b|triệu|trieu|\btr\b)", low))
+    has_usd_marker = ("$" in text) or ("usd" in low)
+
+    raw_numbers = re.findall(r"\d+(?:[.,]\d{3})*(?:[.,]\d+)?", text)
+    values = [_parse_numeric_token(tok) for tok in raw_numbers]
+    values = [v for v in values if v is not None and v > 0]
+    if not values:
+        return None, None, ""
+
+    multiplier = 1_000_000 if (is_million_unit and not has_usd_marker) else 1
+    scaled = [int(v * multiplier) if float(v * multiplier).is_integer() else round(v * multiplier, 2) for v in values]
+
+    if has_vnd_marker or is_million_unit and not has_usd_marker or any(v >= 1_000_000 for v in scaled):
+        currency = "VND"
+    elif has_usd_marker:
+        currency = "USD"
+    else:
+        currency = str(default_currency or "").strip().upper()
+
+    if len(scaled) >= 2 and re.search(r"[-–—~]|\bto\b|\bđến\b", low):
+        lo, hi = scaled[0], scaled[1]
+        if lo > hi:
+            lo, hi = hi, lo
+        return lo, hi, currency
+
+    val = scaled[0]
+    if re.search(r"\b(?:up\s*to|upto|tối\s*đa|max)\b", low):
+        return None, val, currency
+    if re.search(r"\b(?:from|từ|trên|over|min)\b|trở\s*lên|\+", low):
+        return val, None, currency
+    return val, val, currency
 
 
 # ============================================================
@@ -362,6 +427,20 @@ def extract_salary(jobposting):
                 salary_max = (
                     numeric_value
                 )
+            elif (
+                salary_min is None
+                and salary_max is None
+                and salary_text
+            ):
+                parsed_min, parsed_max, parsed_currency = parse_salary_text(
+                    salary_text,
+                    default_currency=currency,
+                )
+                if parsed_min is not None or parsed_max is not None:
+                    salary_min = parsed_min
+                    salary_max = parsed_max
+                    if parsed_currency:
+                        currency = parsed_currency
 
         # Neu khong co salary text,
         # nhung co min/max thi tao text.

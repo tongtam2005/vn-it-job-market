@@ -162,11 +162,11 @@ def manage_user_status():
                 st.dataframe(
                     frame.style.set_properties(
                         subset=["Thao tác"],
-                        **{"color": "#00F0FF", "font-family": "'JetBrains Mono', monospace", "font-weight": "700"},
+                        **{"color": "#2563EB", "font-weight": "600"},
                     ),
                     key=table_key,
                     hide_index=True,
-                    width="stretch",
+                    use_container_width=True,
                     selection_mode="single-cell",
                     on_select=partial(_select_user_status, table_key, keys),
                 )
